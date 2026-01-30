@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Request a Quote</title>
+  <meta name="description" content="Request a photography quote — horses, events, and more." />
+
+  <style>
+    :root{
+      --bg:#0b0c10; --card:#111319; --text:#e9eef6; --muted:#aab4c0;
+      --line:#232836; --accent:#7c5cff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      background: radial-gradient(1200px 700px at 20% 0%, rgba(124,92,255,.25), transparent 60%),
+                  radial-gradient(900px 600px at 90% 10%, rgba(0,200,255,.15), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+    a{color:inherit}
+    .wrap{max-width:960px; margin:0 auto; padding:28px 18px 60px}
+    header{padding:28px 0 16px}
+    .badge{
+      display:inline-flex; gap:8px; align-items:center;
+      border:1px solid var(--line); border-radius:999px;
+      padding:8px 12px; color:var(--muted); font-size:13px;
+      background: rgba(17,19,25,.6);
+    }
+    h1{font-size:42px; line-height:1.05; margin:14px 0 10px}
+    p{color:var(--muted); margin:0 0 12px; font-size:16px; line-height:1.5}
+    .grid{display:grid; grid-template-columns: 1.1fr .9fr; gap:16px; margin-top:18px}
+    @media (max-width: 860px){ .grid{grid-template-columns:1fr} h1{font-size:36px} }
+    .card{
+      background: rgba(17,19,25,.72);
+      border:1px solid var(--line);
+      border-radius:18px; padding:18px;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .card h2{margin:0 0 10px; font-size:18px}
+    .row{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+    @media (max-width: 560px){ .row{grid-template-columns:1fr} }
+    label{display:block; font-size:13px; color:var(--muted); margin:12px 0 6px}
+    input, select, textarea{
+      width:100%; padding:12px 12px;
+      border-radius:12px; border:1px solid var(--line);
+      background: rgba(8,10,14,.65); color:var(--text);
+      outline: none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    input:focus, select:focus, textarea:focus{border-color:rgba(124,92,255,.9); box-shadow:0 0 0 4px rgba(124,92,255,.18)}
+    .radio{
+      display:grid; gap:10px; margin-top:8px
+    }
+    .radio label{
+      margin:0; display:flex; align-items:center; gap:10px;
+      padding:10px 12px; border:1px solid var(--line);
+      border-radius:12px; background: rgba(8,10,14,.45);
+      cursor:pointer;
+    }
+    .radio input{width:auto; margin:0}
+    .hint{font-size:12px; color:var(--muted); margin-top:8px}
+    .btn{
+      margin-top:14px;
+      display:inline-flex; align-items:center; justify-content:center;
+      width:100%; padding:12px 14px; border-radius:12px;
+      border:1px solid rgba(124,92,255,.55);
+      background: linear-gradient(180deg, rgba(124,92,255,.95), rgba(124,92,255,.70));
+      color:white; font-weight:650; cursor:pointer;
+    }
+    .btn:hover{filter:brightness(1.05)}
+    .small{font-size:12px; color:var(--muted); margin-top:10px}
+    .list{margin:8px 0 0; padding-left:18px; color:var(--muted); line-height:1.6}
+    .ok, .err{
+      display:none; margin-top:12px; padding:10px 12px;
+      border-radius:12px; border:1px solid var(--line);
+      background: rgba(8,10,14,.55);
+      color: var(--muted);
+    }
+    .ok{border-color: rgba(70, 255, 160, .35)}
+    .err{border-color: rgba(255, 80, 80, .35)}
+    footer{margin-top:18px; color:var(--muted); font-size:12px}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">📷 Quote request • Horses / Events / Portraits</div>
+      <h1>Request a quote</h1>
+      <p>Send the details below and I’ll reply with availability + a quote (usually within 24–48h).</p>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Tell me what you need</h2>
+
+        <!-- IMPORTANT:
+             Replace the form action with your Formspree endpoint in Step 3.
+             Example: action="https://formspree.io/f/abcdwxyz"
+        -->
+        <form id="quoteForm" method="POST" action="">
+          <label>Shoot type</label>
+          <div class="radio">
+            <label><input type="radio" name="shoot_type" value="Horse (30 min)" required> Horse (30 min)</label>
+            <label><input type="radio" name="shoot_type" value="Horse (1 hour)"> Horse (1 hour)</label>
+            <label><input type="radio" name="shoot_type" value="Event"> Event</label>
+            <label><input type="radio" name="shoot_type" value="Other"> Other</label>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" required />
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="date">Preferred date / timeframe</label>
+              <input id="date" name="date" type="text" placeholder="e.g., Feb 10–20, weekend mornings" />
+            </div>
+            <div>
+              <label for="location">Location</label>
+              <input id="location" name="location" type="text" placeholder="City + venue (if known)" required />
+            </div>
+          </div>
+
+          <label for="delivery">Delivery speed</label>
+          <select id="delivery" name="delivery_speed" required>
+            <option value="" disabled selected>Select one</option>
+            <option>2 weeks (standard)</option>
+            <option>4 weeks</option>
+            <option>6 weeks</option>
+            <option>8 weeks</option>
+          </select>
+
+          <label for="details">Details</label>
+          <textarea id="details" name="details" required
+            placeholder="Time of day, how many people/horses, what it’s for, vibe/style, and anything important."></textarea>
+
+          <!-- Nice-to-have: budget range (optional) -->
+          <label for="budget">Budget range (optional)</label>
+          <select id="budget" name="budget_range">
+            <option value="" selected>Prefer not to say</option>
+            <option>€50–€100</option>
+            <option>€100–€200</option>
+            <option>€200+</option>
+          </select>
+
+          <!-- Anti-spam honeypot -->
+          <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+
+          <button class="btn" type="submit">Send request</button>
+
+          <div class="ok" id="okMsg">✅ Sent. I’ll get back to you soon.</div>
+          <div class="err" id="errMsg">⚠️ Something went wrong. Please try again or email me directly.</div>
+
+          <div class="small">
+            By sending this form, you agree that I’ll use your details only to reply about this request.
+          </div>
+        </form>
+      </section>
+
+      <aside class="card">
+        <h2>What happens next</h2>
+        <ul class="list">
+          <li>You send the request.</li>
+          <li>I reply with availability + quote.</li>
+          <li>You confirm the date (and deposit if needed).</li>
+          <li>We shoot.</li>
+          <li>You receive your gallery within your chosen delivery time.</li>
+        </ul>
+
+        <footer>
+          Tip: More detail = more accurate quote. Vagueness is the enemy. 😌
+        </footer>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    // Optional: show a nicer success/fail message when using Formspree / similar
+    const form = document.getElementById("quoteForm");
+    const ok = document.getElementById("okMsg");
+    const err = document.getElementById("errMsg");
+
+    form.addEventListener("submit", async (e) => {
+      // If no action is set, let the user know (prevents silent failure)
+      if (!form.action) {
+        e.preventDefault();
+        err.style.display = "block";
+        err.textContent = "⚠️ Form is not connected yet (missing form endpoint). Do Step 3.";
+        return;
+      }
+
+      e.preventDefault();
+      ok.style.display = "none";
+      err.style.display = "none";
+
+      try {
+        const data = new FormData(form);
+        const res = await fetch(form.action, {
+          method: "POST",
+          body: data,
+          headers: { "Accept": "application/json" }
+        });
+
+        if (res.ok) {
+          form.reset();
+          ok.style.display = "block";
+        } else {
+          err.style.display = "block";
+        }
+      } catch {
+        err.style.display = "block";
+      }
+    });
+  </script>
+</body>
+</html>
